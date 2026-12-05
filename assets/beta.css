@@ -83,6 +83,16 @@
   .idrow input{flex:1;min-width:200px;font:inherit;padding:11px 13px;
                border:1px solid var(--line);border-radius:10px;background:#fff}
   .coderow{margin-top:0}
+  .socialrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .socialrow select{flex:1;min-width:200px;font:inherit;padding:11px 13px;
+               border:1px solid var(--line);border-radius:10px;background:#fff;color:inherit}
+  .handlebox{flex:1;min-width:200px;display:flex;align-items:stretch;
+               border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+  .handlebox .atprefix{display:flex;align-items:center;padding:0 12px;
+               background:#F1F1EC;color:var(--muted);font-weight:700;
+               border-right:1px solid var(--line);user-select:none;-webkit-user-select:none}
+  .handlebox input{flex:1;min-width:0;font:inherit;padding:11px 13px;
+               border:0;background:#fff;outline:none}
   .betabtn{margin-left:auto;background:var(--gold);color:var(--navy);
            font-weight:700;font-size:15px;padding:10px 22px;border-radius:10px;
            text-decoration:none}

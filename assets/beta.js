@@ -106,10 +106,19 @@ function startDownload(scope){
 // Collect the tester's name and email to the DayOne inbox
 // before the download starts. A failed send never blocks
 // the download itself.
+function socialValues(){
+  const platformEl = $("tsocialPlatform");
+  const handleEl = $("tsocialHandle");
+  const platform = platformEl ? platformEl.value.trim() : "";
+  let handle = handleEl ? handleEl.value.trim() : "";
+  handle = handle.replace(/^@+/, "").replace(/\s+/g, "");
+  return { platform: platform, handle: handle, tag: handle ? "@" + handle : "" };
+}
 async function collect(scope){
   const name = $("tname").value.trim();
   const email = $("temail").value.trim();
-  try { localStorage.setItem("daylink-beta-tester", JSON.stringify({ name, email })); } catch (e) {}
+  const social = socialValues();
+  try { localStorage.setItem("daylink-beta-tester", JSON.stringify({ name, email, social_platform: social.platform, social_handle: social.tag })); } catch (e) {}
   try {
     await fetch("https://formsubmit.co/ajax/2a2a5c6183541303911af1c1d3eb4195", {
       method: "POST",
@@ -117,6 +126,8 @@ async function collect(scope){
       body: JSON.stringify({
         name: name,
         email: email,
+        social_platform: social.platform,
+        social_handle: social.tag,
         tester_id: TID,
         platform: "Mac",
         access: scope === "mac" ? "Mac only code" : "Full code",
@@ -139,6 +150,8 @@ async function download(){
   if (!tname){ attempt("missing_name"); msg.className = "msg err"; msg.textContent = "Type Your Name First."; return; }
   if (!temail){ attempt("missing_email"); msg.className = "msg err"; msg.textContent = "Type Your Email First."; return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(temail)){ attempt("bad_email"); msg.className = "msg err"; msg.textContent = "That Email Does Not Look Right. Check It And Try Again."; return; }
+  const socialCheck = socialValues();
+  if (socialCheck.handle && !socialCheck.platform){ attempt("social_no_platform"); msg.className = "msg err"; msg.textContent = "Pick The Social Platform For That Tag, Or Clear The Tag."; return; }
   if (!val){ attempt("missing_code"); msg.className = "msg err"; msg.textContent = "Type Your Tester Code First."; return; }
   const hash = await sha256(val);
   if (CODE_HASHES.includes(hash)){
@@ -167,7 +180,11 @@ $("code").addEventListener("keydown", e => { if (e.key === "Enter") download(); 
 // Prefill a returning tester's details.
 try {
   const saved = JSON.parse(localStorage.getItem("daylink-beta-tester") || "null");
-  if (saved){ $("tname").value = saved.name || ""; $("temail").value = saved.email || ""; }
+  if (saved){
+    $("tname").value = saved.name || ""; $("temail").value = saved.email || "";
+    if (saved.social_platform && $("tsocialPlatform")) $("tsocialPlatform").value = saved.social_platform;
+    if (saved.social_handle && $("tsocialHandle")) $("tsocialHandle").value = String(saved.social_handle).replace(/^@+/, "");
+  }
 } catch (e) {}
 
 // The background circles stay fixed while the page scrolls
