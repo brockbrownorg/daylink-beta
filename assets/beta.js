@@ -13,19 +13,23 @@ const FILES = {
   mac: "https://github.com/brockbrownorg/daylink/releases/download/v0.9/DayLink-0.9-Mac.zip",
   win: "https://github.com/brockbrownorg/daylink/releases/download/v0.9/DayLink-0.9-Windows.exe"
 };
-let version = null, winLocked = false;
+let version = null, winTapped = false;
 
 const $ = id => document.getElementById(id);
+function soonMessage(){
+  const msg = $("msg");
+  msg.className = "msg";
+  msg.textContent = "The Windows Version Is In Development And Will Be Released Soon.";
+}
 function pick(v){
-  if (v === "win" && winLocked){
-    const msg = $("msg");
-    msg.className = "msg err";
-    msg.textContent = "That Code Covers The Mac Version Only.";
+  if (v === "win"){
+    winTapped = true;
+    soonMessage();
     return;
   }
-  version = v;
-  $("card-mac").classList.toggle("sel", v === "mac");
-  $("card-win").classList.toggle("sel", v === "win");
+  version = "mac";
+  $("card-mac").classList.add("sel");
+  $("card-win").classList.remove("sel");
 }
 $("card-mac").addEventListener("click", () => pick("mac"));
 $("card-win").addEventListener("click", () => pick("win"));
@@ -35,10 +39,8 @@ async function sha256(text){
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
 function setWinLocked(locked){
-  winLocked = locked;
   const card = $("card-win");
   card.classList.toggle("locked", locked);
-  card.querySelector(".tag").textContent = locked ? "NOT IN THIS CODE" : "PREVIEW BUILD";
 }
 function startDownload(scope){
   const a = document.createElement("a");
@@ -59,7 +61,10 @@ function startDownload(scope){
 async function download(){
   const val = $("code").value.trim().toLowerCase();
   const msg = $("msg");
-  if (!version){ msg.className = "msg err"; msg.textContent = "Pick Your Version Above First."; return; }
+  if (!version){
+    if (winTapped){ soonMessage(); return; }
+    msg.className = "msg err"; msg.textContent = "Pick Your Version Above First."; return;
+  }
   if (!val){ msg.className = "msg err"; msg.textContent = "Type Your Tester Code First."; return; }
   const hash = await sha256(val);
   if (CODE_HASHES.includes(hash)){
