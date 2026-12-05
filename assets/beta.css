@@ -238,3 +238,6 @@
   html{background:var(--paper);color-scheme:light}
   body{-webkit-tap-highlight-color:rgba(232,163,61,.25)}
   input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #fff inset;-webkit-text-fill-color:var(--ink)}
+
+/* Hero story paragraphs: much darker for readability (Brock). */
+.herotext>p:not([class]),.herotext p.also{color:#212C3B}
