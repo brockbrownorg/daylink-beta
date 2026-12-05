@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#00345C">
+<meta name="robots" content="noindex, nofollow">
+<title>DayLink Beta — for invited testers</title>
+<meta name="description" content="The DayLink beta page for invited testers: download the preview build for Mac or Windows, install it, and help keep us flying.">
+<link rel="icon" type="image/png" href="assets/DayLink-icon.png">
+<link rel="stylesheet" href="assets/beta.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WCRHWPP6Y3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WCRHWPP6Y3');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brandlink" href="https://getdaylink.com/" aria-label="DayLink home">
+      <img src="assets/DayOneJourneysLogo.png" width="220" height="170" alt="DayOneJourneys logo">
+      <span class="wordmark">DayLink<span class="dot">.</span></span>
+    </a>
+    <span class="betatag">BETA</span>
+  </header>
+
+  <h1>The beta that keeps us flying.</h1>
+  <p class="lede">This page is for invited DayLink testers. Pick your version,
+     enter the tester code you were given, and the download starts. Everything
+     you need to install it and get unstuck is on this one page.</p>
+
+  <h2>Why this exists</h2>
+  <div class="story">
+    <p>Weather grounds real flights. Wind, rain, early dark and cold all take
+       days off the calendar, and skills fade while the goggles sit in a case.
+       The goal of this project was simple from the start: keep us flying, in
+       the same DJI Goggles 3 we fly with outside, on the days the weather
+       says no.</p>
+    <p>Those goggles are important, expensive equipment, and this app treats
+       them that way. DayLink is built on well known open source work, and it
+       makes no modifications to your goggles. Nothing is installed on them
+       and nothing is written to them. Restart the goggles and they come back
+       exactly as they were, stock in every way, with anything temporary
+       reverted on its own.</p>
+    <p>The aim is an application that does the one thing it is supposed to do,
+       and does it well: put your computer screen inside your goggles, clean
+       and quick. And the screen does not have to be an FPV simulator. Pilots
+       who fly RC plane simulators, anyone who plays games online, or anyone
+       who wants to watch a movie or just use their computer in a more
+       interesting way may find extra value in it. Testers are how it gets
+       better from here.</p>
+  </div>
+
+  <h2>1 · Choose your version</h2>
+  <div class="cards">
+    <button class="card" id="card-mac" type="button">
+      <h3>DayLink for Mac</h3>
+      <p>Apple Silicon · macOS 14 or later · DJI Goggles 3</p>
+      <span class="tag">PREVIEW BUILD</span>
+    </button>
+    <button class="card" id="card-win" type="button">
+      <h3>DayLink for Windows</h3>
+      <p>Windows 10 or 11 · DJI Goggles 3</p>
+      <span class="tag">PREVIEW BUILD</span>
+    </button>
+  </div>
+
+  <h2>2 · Enter your tester code</h2>
+  <div class="panel">
+    <div class="coderow">
+      <input id="code" type="text" placeholder="Tester code" autocomplete="off"
+             autocapitalize="none" spellcheck="false">
+      <button class="apply" id="downloadBtn" type="button">Download</button>
+    </div>
+    <div class="msg" id="msg"></div>
+    <div class="result" id="result">
+      <p class="started">Your download has started. The install steps for your
+         version are right below.</p>
+    </div>
+    <p class="fineprint">These are the 0.9 Preview builds. DayLink is tested
+       with Goggles 3 firmware 01.00.1600. This preview build runs through
+       January 1, 2027, and fresh builds will be posted on this page as the
+       beta goes on.</p>
+  </div>
+
+  <h2>Before you start</h2>
+  <ul class="need">
+    <li>DJI Goggles 3, charged, on firmware 01.00.1600, the version DayLink is tested with.</li>
+    <li>A USB data cable. A charge only cable will not work, and this is the stop testers hit most.</li>
+    <li>Your simulator ready to open. Uncrashed is the one we fly and test with.</li>
+  </ul>
+
+  <h2>Install on Mac</h2>
+  <div class="panel steps">
+    <ol>
+      <li>Open the zip and drag DayLink.app into your Applications folder.</li>
+      <li>Open DayLink from Applications. It is signed and notarized, so it opens clean, with no warning to click through.</li>
+      <li>The first time it opens, DayLink asks for Screen Recording. It takes you to the right Settings pane. Flip the DayLink toggle on, and DayLink restarts itself onto Ready.</li>
+      <li>Plug the Goggles 3 into the Mac with the USB data cable and power the goggles on.</li>
+      <li>Open Uncrashed, then tap Connect in DayLink. You will see the DayLink logo in the goggles for about five seconds, then your screen.</li>
+      <li>Click into the simulator window right after you connect, so it has your keyboard and controller.</li>
+    </ol>
+  </div>
+
+  <h2>Install on Windows</h2>
+  <div class="panel steps">
+    <ol>
+      <li>Run DayLink-0.9-Windows.exe. Your browser may pause the download as not commonly downloaded. Choose Keep, and in Edge choose Keep anyway if it asks twice.</li>
+      <li>If Windows SmartScreen stops the installer, choose More info, then Run anyway. The Windows build is not signed yet. A signed build is on the way.</li>
+      <li>Follow the setup wizard. DayLink installs in your own user folder, so there is no admin password to enter. Leave Launch DayLink ticked on the last page.</li>
+      <li>Plug the Goggles 3 into the PC with the USB data cable and power the goggles on.</li>
+      <li>Open Uncrashed, then tap Connect in DayLink. You will see the DayLink logo in the goggles for about five seconds, then your screen.</li>
+      <li>Click into the simulator window right after you connect, so it has your keyboard and controller.</li>
+    </ol>
+  </div>
+
+  <h2>Simple troubleshooting</h2>
+  <div class="panel">
+    <ul class="tshoot">
+      <li><strong>DayLink cannot find the goggles.</strong> Use a data cable, not a charge only one. Unplug it, plug it back in, make sure the goggles are on, and tap Recheck in DayLink.</li>
+      <li><strong>The picture freezes on the first frame.</strong> Click into the simulator window. Most simulators render very little while another window holds the focus.</li>
+      <li><strong>Mac asks about Screen Recording again.</strong> Open System Settings, then Privacy and Security, then Screen Recording, and make sure the DayLink toggle is on. Then open DayLink again.</li>
+      <li><strong>Windows stops the installer.</strong> That is SmartScreen, covered in step 2 of the Windows install above. More info, then Run anyway.</li>
+      <li><strong>Your goggles are on a different firmware.</strong> DayLink is tested on 01.00.1600. It will still try on other versions and will tell you plainly that the combination is untested. You can check your version in the goggles under Settings, then About.</li>
+      <li><strong>The goggles need to go back to stock.</strong> Just restart them. DayLink changes nothing on the goggles, so a normal restart is the whole reset.</li>
+      <li><strong>Still stuck?</strong> Write in on the <a href="https://getdaylink.com/support/">support form</a>, say you are a beta tester, and attach your newest log. In DayLink, the About window and the log buttons at the bottom of the main window will take you right to it.</li>
+    </ul>
+  </div>
+
+  <footer>DayLink beta · A DayOneJourneys project · This page is for invited testers and is not linked from the public site.</footer>
+</div>
+
+<script src="assets/beta.js" defer></script>
+</body>
+</html>
