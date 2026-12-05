@@ -13,9 +13,47 @@ const FILES = {
   mac: "https://github.com/brockbrownorg/daylink/releases/download/v0.9/DayLink-0.9-Mac.zip",
   win: "https://github.com/brockbrownorg/daylink/releases/download/v0.9/DayLink-0.9-Windows.exe"
 };
-let version = null, winTapped = false;
+// A random Tester ID ties this person's inbox record to
+// their Google Analytics activity. Names and emails never
+// go to Google Analytics, only this anonymous ID does.
+function testerId(){
+  try {
+    let t = localStorage.getItem("daylink-beta-tid");
+    if (!t){
+      const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+      t = "DL-";
+      for (let i = 0; i < 5; i++) t += chars[Math.floor(Math.random() * chars.length)];
+      localStorage.setItem("daylink-beta-tid", t);
+    }
+    return t;
+  } catch (e) { return "DL-UNKNOWN"; }
+}
+const TID = testerId();
+if (window.gtag){
+  gtag("set", "user_properties", { tester_id: TID });
+  // Computer and browser details the page can read, sent
+  // once per visit so downloads and tries can be studied
+  // by setup. Google Analytics adds OS, browser, screen
+  // size, language and location on its own.
+  const nav = window.navigator || {};
+  const conn = nav.connection || {};
+  gtag("event", "tester_context", {
+    tester_id: TID,
+    cpu_cores: nav.hardwareConcurrency || 0,
+    device_memory_gb: nav.deviceMemory || 0,
+    touch_points: nav.maxTouchPoints || 0,
+    connection_type: conn.effectiveType || "unknown",
+    viewport: window.innerWidth + "x" + window.innerHeight
+  });
+}
+function attempt(result){
+  if (window.gtag){
+    gtag("event", "code_attempt", { tester_id: TID, result: result, platform: version || (winTapped ? "windows" : "none") });
+  }
+}
 
 const $ = id => document.getElementById(id);
+let version = null, winTapped = false;
 function soonMessage(){
   const msg = $("msg");
   msg.className = "msg";
@@ -24,10 +62,12 @@ function soonMessage(){
 function pick(v){
   if (v === "win"){
     winTapped = true;
+    if (window.gtag) gtag("event", "platform_select", { tester_id: TID, platform: "windows" });
     soonMessage();
     return;
   }
   version = "mac";
+  if (window.gtag) gtag("event", "platform_select", { tester_id: TID, platform: "mac" });
   $("card-mac").classList.add("sel");
   $("card-win").classList.remove("sel");
 }
@@ -51,6 +91,7 @@ function startDownload(scope){
   a.remove();
   if (window.gtag){
     gtag("event", "download", {
+      tester_id: TID,
       platform: version,
       access: scope === "mac" ? "code_mac_only" : "code_full",
       file_name: FILES[version].split("/").pop()
@@ -72,6 +113,7 @@ async function collect(scope){
       body: JSON.stringify({
         name: name,
         email: email,
+        tester_id: TID,
         platform: "Mac",
         access: scope === "mac" ? "Mac only code" : "Full code",
         _subject: "DayLink Beta Download: " + name + " (Mac)",
@@ -84,20 +126,22 @@ async function download(){
   const val = $("code").value.trim().toLowerCase();
   const msg = $("msg");
   if (!version){
-    if (winTapped){ soonMessage(); return; }
+    if (winTapped){ attempt("windows_soon"); soonMessage(); return; }
+    attempt("no_platform");
     msg.className = "msg err"; msg.textContent = "Pick Your Version Above First."; return;
   }
   const tname = $("tname").value.trim();
   const temail = $("temail").value.trim();
-  if (!tname){ msg.className = "msg err"; msg.textContent = "Type Your Name First."; return; }
-  if (!temail){ msg.className = "msg err"; msg.textContent = "Type Your Email First."; return; }
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(temail)){ msg.className = "msg err"; msg.textContent = "That Email Does Not Look Right. Check It And Try Again."; return; }
-  if (!val){ msg.className = "msg err"; msg.textContent = "Type Your Tester Code First."; return; }
+  if (!tname){ attempt("missing_name"); msg.className = "msg err"; msg.textContent = "Type Your Name First."; return; }
+  if (!temail){ attempt("missing_email"); msg.className = "msg err"; msg.textContent = "Type Your Email First."; return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(temail)){ attempt("bad_email"); msg.className = "msg err"; msg.textContent = "That Email Does Not Look Right. Check It And Try Again."; return; }
+  if (!val){ attempt("missing_code"); msg.className = "msg err"; msg.textContent = "Type Your Tester Code First."; return; }
   const hash = await sha256(val);
   if (CODE_HASHES.includes(hash)){
     setWinLocked(false);
     msg.className = "msg ok";
     msg.textContent = "Code Good. Your Download Is Starting.";
+    attempt("success");
     await collect("full");
     startDownload("full");
   } else if (MAC_ONLY_HASHES.includes(hash)){
@@ -105,9 +149,11 @@ async function download(){
     if (version !== "mac") pick("mac");
     msg.className = "msg ok";
     msg.textContent = "That Code Covers The Mac Version, So The Mac Download Is Starting.";
+    attempt("success");
     await collect("mac");
     startDownload("mac");
   } else {
+    attempt("bad_code");
     msg.className = "msg err";
     msg.textContent = "That Code Does Not Look Right. Check It And Try Again.";
   }
