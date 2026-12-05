@@ -73,6 +73,10 @@ function pick(v){
 }
 $("card-mac").addEventListener("click", () => pick("mac"));
 $("card-win").addEventListener("click", () => pick("win"));
+// Mac starts out selected: it is the build beta testers are downloading.
+// Set directly, without firing the platform_select event (that one counts taps).
+version = "mac";
+$("card-mac").classList.add("sel");
 
 async function sha256(text){
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
