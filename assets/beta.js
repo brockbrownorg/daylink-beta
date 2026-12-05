@@ -186,3 +186,23 @@ try {
   }, { passive: true });
   fade();
 })();
+
+// Through the goggles video: try to start it with its music
+// playing at 15 percent volume. Browsers often refuse sound
+// on autoplay, so if that is blocked the video starts muted
+// and the music comes on at the first tap or click anywhere.
+const gogglesVid = document.getElementById("gogglesvid");
+if (gogglesVid){
+  gogglesVid.volume = 0.15;
+  const started = gogglesVid.play();
+  if (started && started.catch){
+    started.catch(() => {
+      gogglesVid.muted = true;
+      gogglesVid.play().catch(() => {});
+      document.addEventListener("pointerdown", () => {
+        gogglesVid.muted = false;
+        gogglesVid.volume = 0.15;
+      }, { once: true });
+    });
+  }
+}
