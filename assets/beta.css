@@ -77,3 +77,5 @@
   .tshoot li{margin-bottom:10px}
   .tshoot a{color:var(--blue)}
   .started{margin:0;font-weight:600;color:var(--good)}
+  .card.soon{cursor:pointer}
+  .tag.soon{background:#FBF0DC;color:var(--navy)}
