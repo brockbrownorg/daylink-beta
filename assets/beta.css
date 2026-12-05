@@ -251,3 +251,10 @@
 
 /* Hero story paragraphs: much darker for readability (Brock). */
 .herotext>p:not([class]),.herotext p.also{color:#212C3B}
+
+/* Title block spans the full width above the three columns. */
+.herohead{grid-column:1/-1}
+.herohead .eyebrow{margin:0 0 14px}
+.herohead h1{font-size:36px;line-height:1.28;margin:0 0 18px;color:var(--navy)}
+.herohead .subline{font-size:21px;font-weight:700;color:var(--navy);margin:0;line-height:1.3}
+@media (max-width:900px){.herohead h1{font-size:28px}}
