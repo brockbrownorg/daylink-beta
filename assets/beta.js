@@ -165,3 +165,20 @@ try {
   const saved = JSON.parse(localStorage.getItem("daylink-beta-tester") || "null");
   if (saved){ $("tname").value = saved.name || ""; $("temail").value = saved.email || ""; }
 } catch (e) {}
+
+// The background circles stay fixed while the page scrolls
+// over them, fading out across the first stretch of scroll.
+(function(){
+  const fx = document.querySelector(".bgfx");
+  if (!fx) return;
+  let ticking = false;
+  function fade(){
+    const y = window.scrollY || 0;
+    fx.style.opacity = String(Math.max(0, 1 - y / 650));
+    ticking = false;
+  }
+  window.addEventListener("scroll", () => {
+    if (!ticking){ ticking = true; requestAnimationFrame(fade); }
+  }, { passive: true });
+  fade();
+})();
