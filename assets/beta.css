@@ -154,3 +154,9 @@
     .bandmedia img,.bandmedia video{height:auto}
     .bandcaption{width:auto;margin:14px 0 0;transform:none}
   }
+  .bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .bgfx .bgc{position:absolute;width:340px;height:340px;border-radius:50%;
+             background:var(--gold);top:-90px;right:-70px;opacity:.9}
+  .bgfx .bgr{position:absolute;width:300px;height:300px;border-radius:50%;
+             border:44px solid var(--blue);bottom:-110px;left:-90px;opacity:.85}
+  .wrap{position:relative;z-index:1}
