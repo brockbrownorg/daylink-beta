@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Sora:wght@700;800&display=swap');
 :root{
-    --ink:#3F4A5A; --navy:#00345C; --blue:#2C5FA3; --gold:#E8A33D;
-    --paper:#FAFAF7; --card:#ffffff; --line:#E7E8E8; --muted:#51606F;
+    --ink:#2C3644; --navy:#00345C; --blue:#2C5FA3; --gold:#E8A33D;
+    --paper:#FAFAF7; --card:#ffffff; --line:#E7E8E8; --muted:#39465A;
     --good:#1e7d46; --bad:#b3382e;
   }
   *{box-sizing:border-box}
