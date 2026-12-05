@@ -188,3 +188,5 @@
   .bgfx .d18{width:24px;height:24px;background:var(--blue);left:3.8%;top:9.1%;opacity:.55}
   .bgfx .d19{width:88px;height:88px;border:14px solid var(--blue);left:3.0%;top:68.0%;opacity:.7}
   .bgfx .d20{width:72px;height:72px;border:12px solid var(--blue);left:25.2%;top:37.4%;opacity:.7}
+
+  .crewline{font-size:17px;font-weight:700;color:var(--blue);margin:2px 0 14px}
