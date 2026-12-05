@@ -79,3 +79,7 @@
   .started{margin:0;font-weight:600;color:var(--good)}
   .card.soon{cursor:pointer}
   .tag.soon{background:#FBF0DC;color:var(--navy)}
+  .idrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .idrow input{flex:1;min-width:200px;font:inherit;padding:11px 13px;
+               border:1px solid var(--line);border-radius:10px;background:#fff}
+  .coderow{margin-top:0}
