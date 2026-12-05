@@ -206,6 +206,20 @@
   .e14{width:46px;height:46px;left:72.3%;top:12.2%;background:var(--gold);opacity:0.54}
   .e15{width:10px;height:10px;left:43.6%;top:47.2%;background:var(--blue);opacity:0.57}
   .e16{width:24px;height:24px;left:94.6%;top:74.1%;background:var(--gold);opacity:0.63}
+  .f1{width:64px;height:64px;left:89.3%;top:85.0%;background:var(--gold);opacity:0.76}
+  .f2{width:28px;height:28px;left:37.5%;top:35.3%;background:var(--blue);opacity:0.64}
+  .f3{width:12px;height:12px;left:23.1%;top:44.3%;background:var(--gold);opacity:0.58}
+  .f4{width:48px;height:48px;left:48.3%;top:3.8%;background:var(--blue);opacity:0.7}
+  .f5{width:64px;height:64px;left:8.2%;top:74.8%;background:var(--blue);opacity:0.78}
+  .f6{width:36px;height:36px;left:22.7%;top:70.4%;background:var(--blue);opacity:0.85}
+  .f7{width:36px;height:36px;left:28.6%;top:92.6%;background:var(--blue);opacity:0.83}
+  .f8{width:16px;height:16px;left:68.3%;top:56.9%;background:var(--gold);opacity:0.77}
+  .f9{width:16px;height:16px;left:75.7%;top:51.6%;background:var(--blue);opacity:0.73}
+  .f10{width:36px;height:36px;left:13.4%;top:11.2%;background:var(--gold);opacity:0.65}
+  .f11{width:36px;height:36px;left:28.5%;top:56.9%;background:var(--gold);opacity:0.87}
+  .f12{width:36px;height:36px;left:30.7%;top:74.3%;background:var(--gold);opacity:0.64}
+  .f13{width:12px;height:12px;left:59.4%;top:13.1%;background:var(--blue);opacity:0.72}
+  .f14{width:22px;height:22px;left:52.6%;top:87.4%;background:var(--blue);opacity:0.88}
   .sheetfx{position:fixed;inset:0;background:rgba(250,250,247,.3);
            backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
            z-index:1;pointer-events:none}
@@ -220,3 +234,7 @@
 ::-webkit-scrollbar-thumb{background:var(--navy);border-radius:8px;border:3px solid var(--tint)}
 ::-webkit-scrollbar-thumb:hover{background:var(--blue)}
 ::selection{background:var(--gold);color:var(--navy)}
+
+  html{background:var(--paper);color-scheme:light}
+  body{-webkit-tap-highlight-color:rgba(232,163,61,.25)}
+  input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #fff inset;-webkit-text-fill-color:var(--ink)}
