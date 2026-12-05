@@ -58,6 +58,28 @@ function startDownload(scope){
   }
   $("result").style.display = "block";
 }
+// Collect the tester's name and email to the DayOne inbox
+// before the download starts. A failed send never blocks
+// the download itself.
+async function collect(scope){
+  const name = $("tname").value.trim();
+  const email = $("temail").value.trim();
+  try { localStorage.setItem("daylink-beta-tester", JSON.stringify({ name, email })); } catch (e) {}
+  try {
+    await fetch("https://formsubmit.co/ajax/2a2a5c6183541303911af1c1d3eb4195", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        platform: "Mac",
+        access: scope === "mac" ? "Mac only code" : "Full code",
+        _subject: "DayLink Beta Download: " + name + " (Mac)",
+        _template: "table"
+      })
+    });
+  } catch (e) {}
+}
 async function download(){
   const val = $("code").value.trim().toLowerCase();
   const msg = $("msg");
@@ -65,18 +87,25 @@ async function download(){
     if (winTapped){ soonMessage(); return; }
     msg.className = "msg err"; msg.textContent = "Pick Your Version Above First."; return;
   }
+  const tname = $("tname").value.trim();
+  const temail = $("temail").value.trim();
+  if (!tname){ msg.className = "msg err"; msg.textContent = "Type Your Name First."; return; }
+  if (!temail){ msg.className = "msg err"; msg.textContent = "Type Your Email First."; return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(temail)){ msg.className = "msg err"; msg.textContent = "That Email Does Not Look Right. Check It And Try Again."; return; }
   if (!val){ msg.className = "msg err"; msg.textContent = "Type Your Tester Code First."; return; }
   const hash = await sha256(val);
   if (CODE_HASHES.includes(hash)){
     setWinLocked(false);
     msg.className = "msg ok";
     msg.textContent = "Code Good. Your Download Is Starting.";
+    await collect("full");
     startDownload("full");
   } else if (MAC_ONLY_HASHES.includes(hash)){
     setWinLocked(true);
     if (version !== "mac") pick("mac");
     msg.className = "msg ok";
     msg.textContent = "That Code Covers The Mac Version, So The Mac Download Is Starting.";
+    await collect("mac");
     startDownload("mac");
   } else {
     msg.className = "msg err";
@@ -85,3 +114,8 @@ async function download(){
 }
 $("downloadBtn").addEventListener("click", download);
 $("code").addEventListener("keydown", e => { if (e.key === "Enter") download(); });
+// Prefill a returning tester's details.
+try {
+  const saved = JSON.parse(localStorage.getItem("daylink-beta-tester") || "null");
+  if (saved){ $("tname").value = saved.name || ""; $("temail").value = saved.email || ""; }
+} catch (e) {}
