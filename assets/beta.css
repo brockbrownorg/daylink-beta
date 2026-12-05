@@ -154,7 +154,7 @@
     .bandmedia img,.bandmedia video{height:auto}
     .bandcaption{width:auto;margin:14px 0 0;transform:none}
   }
-  .bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.3}
+  .bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.45}
   .bgfx span{position:absolute;border-radius:50%}
   .bgfx .s1{width:340px;height:340px;background:var(--gold);top:-90px;right:-70px;opacity:.9}
   .bgfx .s2{width:300px;height:300px;border:44px solid var(--blue);bottom:-110px;left:-90px;opacity:.85}
@@ -194,3 +194,6 @@
            width:min(1120px,100vw);background:rgba(250,250,247,.6);
            backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
            z-index:1;pointer-events:none}
+
+  .herotext h1{font-size:28px;line-height:1.28}
+  .subline{font-size:21px;font-weight:700;color:var(--navy);margin:0 0 16px;line-height:1.3}
