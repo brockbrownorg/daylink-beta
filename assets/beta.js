@@ -174,7 +174,7 @@ try {
   let ticking = false;
   function fade(){
     const y = window.scrollY || 0;
-    fx.style.opacity = String(Math.max(0, 1 - y / 650));
+    fx.style.opacity = String(Math.max(0.23, 1 - (y / 500) * 0.77));
     ticking = false;
   }
   window.addEventListener("scroll", () => {

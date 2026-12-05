@@ -155,8 +155,13 @@
     .bandcaption{width:auto;margin:14px 0 0;transform:none}
   }
   .bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .bgfx .bgc{position:absolute;width:340px;height:340px;border-radius:50%;
-             background:var(--gold);top:-90px;right:-70px;opacity:.9}
-  .bgfx .bgr{position:absolute;width:300px;height:300px;border-radius:50%;
-             border:44px solid var(--blue);bottom:-110px;left:-90px;opacity:.85}
+  .bgfx span{position:absolute;border-radius:50%}
+  .bgfx .s1{width:340px;height:340px;background:var(--gold);top:-90px;right:-70px;opacity:.9}
+  .bgfx .s2{width:300px;height:300px;border:44px solid var(--blue);bottom:-110px;left:-90px;opacity:.85}
+  .bgfx .s3{width:150px;height:150px;border:26px solid var(--blue);top:11%;left:-52px;opacity:.8}
+  .bgfx .s4{width:110px;height:110px;background:var(--gold);top:36%;right:-32px;opacity:.85}
+  .bgfx .s5{width:64px;height:64px;background:var(--gold);top:63%;left:4%;opacity:.8}
+  .bgfx .s6{width:190px;height:190px;border:30px solid var(--blue);top:71%;right:-62px;opacity:.8}
+  .bgfx .s7{width:180px;height:180px;background:var(--gold);top:47%;left:-72px;opacity:.75}
+  .bgfx .s8{width:92px;height:92px;border:18px solid var(--blue);top:6%;right:23%;opacity:.8}
   .wrap{position:relative;z-index:1}
