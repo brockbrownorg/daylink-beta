@@ -20,7 +20,7 @@ function pick(v){
   if (v === "win" && winLocked){
     const msg = $("msg");
     msg.className = "msg err";
-    msg.textContent = "That code covers the Mac version only.";
+    msg.textContent = "That Code Covers The Mac Version Only.";
     return;
   }
   version = v;
@@ -59,23 +59,23 @@ function startDownload(scope){
 async function download(){
   const val = $("code").value.trim().toLowerCase();
   const msg = $("msg");
-  if (!version){ msg.className = "msg err"; msg.textContent = "Pick your version above first."; return; }
-  if (!val){ msg.className = "msg err"; msg.textContent = "Type your tester code first."; return; }
+  if (!version){ msg.className = "msg err"; msg.textContent = "Pick Your Version Above First."; return; }
+  if (!val){ msg.className = "msg err"; msg.textContent = "Type Your Tester Code First."; return; }
   const hash = await sha256(val);
   if (CODE_HASHES.includes(hash)){
     setWinLocked(false);
     msg.className = "msg ok";
-    msg.textContent = "Code good. Your download is starting.";
+    msg.textContent = "Code Good. Your Download Is Starting.";
     startDownload("full");
   } else if (MAC_ONLY_HASHES.includes(hash)){
     setWinLocked(true);
     if (version !== "mac") pick("mac");
     msg.className = "msg ok";
-    msg.textContent = "That code covers the Mac version, so the Mac download is starting.";
+    msg.textContent = "That Code Covers The Mac Version, So The Mac Download Is Starting.";
     startDownload("mac");
   } else {
     msg.className = "msg err";
-    msg.textContent = "That code does not look right. Check it and try again.";
+    msg.textContent = "That Code Does Not Look Right. Check It And Try Again.";
   }
 }
 $("downloadBtn").addEventListener("click", download);
