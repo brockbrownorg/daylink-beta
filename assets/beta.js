@@ -103,28 +103,17 @@ if (window.gtag){
 }
 function attempt(result){
   if (window.gtag){
-    gtag("event", "code_attempt", { tester_id: TID, result: result, platform: version || (winTapped ? "windows" : "none") });
+    gtag("event", "code_attempt", { tester_id: TID, result: result, platform: version || "none" });
   }
 }
 
 const $ = id => document.getElementById(id);
-let version = null, winTapped = false;
-function soonMessage(){
-  const msg = $("msg");
-  msg.className = "msg";
-  msg.textContent = S.soon;
-}
+let version = null;
 function pick(v){
-  if (v === "win"){
-    winTapped = true;
-    if (window.gtag) gtag("event", "platform_select", { tester_id: TID, platform: "windows" });
-    soonMessage();
-    return;
-  }
-  version = "mac";
-  if (window.gtag) gtag("event", "platform_select", { tester_id: TID, platform: "mac" });
-  $("card-mac").classList.add("sel");
-  $("card-win").classList.remove("sel");
+  version = v;
+  if (window.gtag) gtag("event", "platform_select", { tester_id: TID, platform: v === "win" ? "windows" : "mac" });
+  $("card-mac").classList.toggle("sel", v === "mac");
+  $("card-win").classList.toggle("sel", v === "win");
 }
 $("card-mac").addEventListener("click", () => pick("mac"));
 $("card-win").addEventListener("click", () => pick("win"));
@@ -184,9 +173,9 @@ async function collect(scope){
         social_platform: social.platform,
         social_handle: social.tag,
         tester_id: TID,
-        platform: "Mac",
+        platform: version === "win" ? "Windows" : "Mac",
         access: scope === "mac" ? "Mac only code" : "Full code",
-        _subject: "DayLink Beta Download: " + name + " (Mac)",
+        _subject: "DayLink Beta Download: " + name + (version === "win" ? " (Windows)" : " (Mac)"),
         _template: "table"
       })
     });
@@ -196,7 +185,6 @@ async function download(){
   const val = $("code").value.trim().toLowerCase();
   const msg = $("msg");
   if (!version){
-    if (winTapped){ attempt("windows_soon"); soonMessage(); return; }
     attempt("no_platform");
     msg.className = "msg err"; msg.textContent = S.pickFirst; return;
   }
