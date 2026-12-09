@@ -105,10 +105,10 @@
   <h2>Étape 2 · Entrez Votre Nom, Votre E-Mail Et Votre Code De Testeur</h2>
   <div class="panel">
     <div class="idrow">
-      <input id="tname" type="text" placeholder="Votre Nom" autocomplete="name"
-             spellcheck="false">
-      <input id="temail" type="email" placeholder="Votre E-Mail" autocomplete="email"
-             autocapitalize="none" spellcheck="false">
+      <input id="tname" type="text" placeholder="Votre Nom (Obligatoire)" autocomplete="name"
+             spellcheck="false" required aria-required="true">
+      <input id="temail" type="email" placeholder="Votre E-Mail (Obligatoire)" autocomplete="email"
+             autocapitalize="none" spellcheck="false" required aria-required="true">
     </div>
     <div class="socialrow">
       <select id="tsocialPlatform" aria-label="Plateforme sociale (optionnel)">
@@ -130,8 +130,8 @@
       </div>
     </div>
     <div class="coderow">
-      <input id="code" type="text" placeholder="Code De Testeur" autocomplete="off"
-             autocapitalize="none" spellcheck="false">
+      <input id="code" type="text" placeholder="Code De Testeur (Obligatoire)" autocomplete="off"
+             autocapitalize="none" spellcheck="false" required aria-required="true">
       <button class="apply" id="downloadBtn" type="button">Télécharger</button>
     </div>
     <div class="msg" id="msg"></div>
