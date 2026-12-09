@@ -158,9 +158,9 @@ function startDownload(scope){
   }
   $("result").style.display = "block";
 }
-// Collect the tester's name and email to the DayOne inbox
-// before the download starts. A failed send never blocks
-// the download itself.
+// Collect the tester's name and email to the DayOne inbox.
+// Sent alongside the download, never awaited: a slow or
+// failed send must not delay the download itself.
 function socialValues(){
   const platformEl = $("tsocialPlatform");
   const handleEl = $("tsocialHandle");
@@ -214,7 +214,7 @@ async function download(){
     msg.className = "msg ok";
     msg.textContent = S.codeGood;
     attempt("success");
-    await collect("full");
+    collect("full");
     startDownload("full");
   } else if (MAC_ONLY_HASHES.includes(hash)){
     setWinLocked(true);
@@ -223,7 +223,7 @@ async function download(){
     msg.className = "msg ok";
     msg.textContent = S.macOnly;
     attempt("success");
-    await collect("mac");
+    collect("mac");
     startDownload("mac");
   } else if (WIN_ONLY_HASHES.includes(hash)){
     setMacLocked(true);
@@ -232,7 +232,7 @@ async function download(){
     msg.className = "msg ok";
     msg.textContent = S.winOnly;
     attempt("success");
-    await collect("win");
+    collect("win");
     startDownload("win");
   } else {
     attempt("bad_code");
