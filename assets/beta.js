@@ -9,6 +9,7 @@ const CODE_HASHES = [
 const MAC_ONLY_HASHES = [
   "6979ce2825cb3f440f987bbc487d62087c333abb99b56062c561ca557392d960"
 ];
+const WIN_ONLY_HASHES = ["5ca253234b5830128cf0b7f9fba7760d1e176d8f731a2b705ad28e7a9e0efa58"];
 
 // Page language strings: the beta page speaks the language of
 // its <html lang> attribute. English is the fallback. The tester
@@ -21,6 +22,7 @@ const STRINGS = {
   "socialPick": "Pick The Social Platform For That Tag, Or Clear The Tag.",
   "codeFirst": "Type Your Tester Code First.", "codeGood": "Code Good. Your Download Is Starting.",
   "macOnly": "That Code Covers The Mac Version, So The Mac Download Is Starting.",
+  "winOnly": "That Code Covers The Windows Version, So The Windows Download Is Starting.",
   "codeBad": "That Code Does Not Look Right. Check It And Try Again." },
  "es": { "soon": "La Versión De Windows Está En Desarrollo Y Saldrá Pronto.",
   "pickFirst": "Primero Elige Tu Versión Arriba.", "nameFirst": "Primero Escribe Tu Nombre.",
@@ -29,6 +31,7 @@ const STRINGS = {
   "socialPick": "Elige La Plataforma Social Para Ese Usuario, O Borra El Usuario.",
   "codeFirst": "Primero Escribe Tu Código De Probador.", "codeGood": "Código Correcto. Tu Descarga Está Empezando.",
   "macOnly": "Ese Código Cubre La Versión Para Mac, Así Que La Descarga Para Mac Está Empezando.",
+  "winOnly": "Ese Código Cubre La Versión Para Windows, Así Que La Descarga Para Windows Está Empezando.",
   "codeBad": "Ese Código No Se Ve Bien. Revísalo E Inténtalo De Nuevo." },
  "fr": { "soon": "La Version Windows Est En Développement Et Sortira Bientôt.",
   "pickFirst": "Choisissez D'Abord Votre Version Ci-Dessus.", "nameFirst": "Entrez D'Abord Votre Nom.",
@@ -37,6 +40,7 @@ const STRINGS = {
   "socialPick": "Choisissez La Plateforme Sociale Pour Ce Pseudo, Ou Effacez Le Pseudo.",
   "codeFirst": "Entrez D'Abord Votre Code De Testeur.", "codeGood": "Code Correct. Votre Téléchargement Commence.",
   "macOnly": "Ce Code Couvre La Version Mac, Donc Le Téléchargement Mac Commence.",
+  "winOnly": "Ce Code Couvre La Version Windows, Donc Le Téléchargement Windows Commence.",
   "codeBad": "Ce Code Ne Semble Pas Correct. Vérifiez-Le Et Réessayez." },
  "de": { "soon": "Die Windows Version Ist In Entwicklung Und Erscheint Bald.",
   "pickFirst": "Wähle Zuerst Oben Deine Version.", "nameFirst": "Gib Zuerst Deinen Namen Ein.",
@@ -45,6 +49,7 @@ const STRINGS = {
   "socialPick": "Wähle Die Social Plattform Für Diesen Tag, Oder Lösche Den Tag.",
   "codeFirst": "Gib Zuerst Deinen Tester-Code Ein.", "codeGood": "Code Gut. Dein Download Startet.",
   "macOnly": "Dieser Code Deckt Die Mac Version Ab, Also Startet Der Mac Download.",
+  "winOnly": "Dieser Code Deckt Die Windows Version Ab, Also Startet Der Windows Download.",
   "codeBad": "Dieser Code Sieht Nicht Richtig Aus. Prüfe Ihn Und Versuch Es Noch Einmal." },
  "pt": { "soon": "A Versão Para Windows Está Em Desenvolvimento E Será Lançada Em Breve.",
   "pickFirst": "Escolha Primeiro A Sua Versão Acima.", "nameFirst": "Digite Primeiro O Seu Nome.",
@@ -53,6 +58,7 @@ const STRINGS = {
   "socialPick": "Escolha A Plataforma Social Desse Usuário, Ou Apague O Usuário.",
   "codeFirst": "Digite Primeiro O Seu Código De Testador.", "codeGood": "Código Certo. Seu Download Está Começando.",
   "macOnly": "Esse Código Cobre A Versão Para Mac, Então O Download Para Mac Está Começando.",
+  "winOnly": "Esse Código Cobre A Versão Para Windows, Então O Download Para Windows Está Começando.",
   "codeBad": "Esse Código Não Parece Certo. Confira E Tente De Novo." },
  "it": { "soon": "La Versione Windows È In Sviluppo E Uscirà Presto.",
   "pickFirst": "Prima Scegli La Tua Versione Qui Sopra.", "nameFirst": "Prima Inserisci Il Tuo Nome.",
@@ -61,6 +67,7 @@ const STRINGS = {
   "socialPick": "Scegli La Piattaforma Social Per Quel Tag, Oppure Cancella Il Tag.",
   "codeFirst": "Prima Inserisci Il Tuo Codice Tester.", "codeGood": "Codice Giusto. Il Tuo Download Sta Partendo.",
   "macOnly": "Quel Codice Copre La Versione Mac, Quindi Il Download Per Mac Sta Partendo.",
+  "winOnly": "Quel Codice Copre La Versione Windows, Quindi Il Download Per Windows Sta Partendo.",
   "codeBad": "Quel Codice Non Sembra Giusto. Controllalo E Riprova." }
 };
 const S = STRINGS[document.documentElement.lang] || STRINGS.en;
@@ -130,6 +137,10 @@ function setWinLocked(locked){
   const card = $("card-win");
   card.classList.toggle("locked", locked);
 }
+function setMacLocked(locked){
+  const card = $("card-mac");
+  card.classList.toggle("locked", locked);
+}
 function startDownload(scope){
   const a = document.createElement("a");
   a.href = FILES[version];
@@ -141,7 +152,7 @@ function startDownload(scope){
     gtag("event", "download", {
       tester_id: TID,
       platform: version,
-      access: scope === "mac" ? "code_mac_only" : "code_full",
+      access: scope === "mac" ? "code_mac_only" : scope === "win" ? "code_win_only" : "code_full",
       file_name: FILES[version].split("/").pop()
     });
   }
@@ -174,7 +185,7 @@ async function collect(scope){
         social_handle: social.tag,
         tester_id: TID,
         platform: version === "win" ? "Windows" : "Mac",
-        access: scope === "mac" ? "Mac only code" : "Full code",
+        access: scope === "mac" ? "Mac only code" : scope === "win" ? "Windows only code" : "Full code",
         _subject: "DayLink Beta Download: " + name + (version === "win" ? " (Windows)" : " (Mac)"),
         _template: "table"
       })
@@ -199,6 +210,7 @@ async function download(){
   const hash = await sha256(val);
   if (CODE_HASHES.includes(hash)){
     setWinLocked(false);
+    setMacLocked(false);
     msg.className = "msg ok";
     msg.textContent = S.codeGood;
     attempt("success");
@@ -206,12 +218,22 @@ async function download(){
     startDownload("full");
   } else if (MAC_ONLY_HASHES.includes(hash)){
     setWinLocked(true);
+    setMacLocked(false);
     if (version !== "mac") pick("mac");
     msg.className = "msg ok";
     msg.textContent = S.macOnly;
     attempt("success");
     await collect("mac");
     startDownload("mac");
+  } else if (WIN_ONLY_HASHES.includes(hash)){
+    setMacLocked(true);
+    setWinLocked(false);
+    if (version !== "win") pick("win");
+    msg.className = "msg ok";
+    msg.textContent = S.winOnly;
+    attempt("success");
+    await collect("win");
+    startDownload("win");
   } else {
     attempt("bad_code");
     msg.className = "msg err";
