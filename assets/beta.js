@@ -9,8 +9,63 @@ const CODE_HASHES = [
 const MAC_ONLY_HASHES = [
   "6979ce2825cb3f440f987bbc487d62087c333abb99b56062c561ca557392d960"
 ];
+
+// Page language strings: the beta page speaks the language of
+// its <html lang> attribute. English is the fallback. The tester
+// record sent to the inbox stays in English either way.
+const STRINGS = {
+ "en": { "soon": "The Windows Version Is In Development And Will Be Released Soon.",
+  "pickFirst": "Pick Your Version Above First.", "nameFirst": "Type Your Name First.",
+  "emailFirst": "Type Your Email First.",
+  "emailBad": "That Email Does Not Look Right. Check It And Try Again.",
+  "socialPick": "Pick The Social Platform For That Tag, Or Clear The Tag.",
+  "codeFirst": "Type Your Tester Code First.", "codeGood": "Code Good. Your Download Is Starting.",
+  "macOnly": "That Code Covers The Mac Version, So The Mac Download Is Starting.",
+  "codeBad": "That Code Does Not Look Right. Check It And Try Again." },
+ "es": { "soon": "La Versión De Windows Está En Desarrollo Y Saldrá Pronto.",
+  "pickFirst": "Primero Elige Tu Versión Arriba.", "nameFirst": "Primero Escribe Tu Nombre.",
+  "emailFirst": "Primero Escribe Tu Correo.",
+  "emailBad": "Ese Correo No Se Ve Bien. Revísalo E Inténtalo De Nuevo.",
+  "socialPick": "Elige La Plataforma Social Para Ese Usuario, O Borra El Usuario.",
+  "codeFirst": "Primero Escribe Tu Código De Probador.", "codeGood": "Código Correcto. Tu Descarga Está Empezando.",
+  "macOnly": "Ese Código Cubre La Versión Para Mac, Así Que La Descarga Para Mac Está Empezando.",
+  "codeBad": "Ese Código No Se Ve Bien. Revísalo E Inténtalo De Nuevo." },
+ "fr": { "soon": "La Version Windows Est En Développement Et Sortira Bientôt.",
+  "pickFirst": "Choisissez D'Abord Votre Version Ci-Dessus.", "nameFirst": "Entrez D'Abord Votre Nom.",
+  "emailFirst": "Entrez D'Abord Votre E-Mail.",
+  "emailBad": "Cet E-Mail Ne Semble Pas Correct. Vérifiez-Le Et Réessayez.",
+  "socialPick": "Choisissez La Plateforme Sociale Pour Ce Pseudo, Ou Effacez Le Pseudo.",
+  "codeFirst": "Entrez D'Abord Votre Code De Testeur.", "codeGood": "Code Correct. Votre Téléchargement Commence.",
+  "macOnly": "Ce Code Couvre La Version Mac, Donc Le Téléchargement Mac Commence.",
+  "codeBad": "Ce Code Ne Semble Pas Correct. Vérifiez-Le Et Réessayez." },
+ "de": { "soon": "Die Windows Version Ist In Entwicklung Und Erscheint Bald.",
+  "pickFirst": "Wähle Zuerst Oben Deine Version.", "nameFirst": "Gib Zuerst Deinen Namen Ein.",
+  "emailFirst": "Gib Zuerst Deine E-Mail Ein.",
+  "emailBad": "Diese E-Mail Sieht Nicht Richtig Aus. Prüfe Sie Und Versuch Es Noch Einmal.",
+  "socialPick": "Wähle Die Social Plattform Für Diesen Tag, Oder Lösche Den Tag.",
+  "codeFirst": "Gib Zuerst Deinen Tester-Code Ein.", "codeGood": "Code Gut. Dein Download Startet.",
+  "macOnly": "Dieser Code Deckt Die Mac Version Ab, Also Startet Der Mac Download.",
+  "codeBad": "Dieser Code Sieht Nicht Richtig Aus. Prüfe Ihn Und Versuch Es Noch Einmal." },
+ "pt": { "soon": "A Versão Para Windows Está Em Desenvolvimento E Será Lançada Em Breve.",
+  "pickFirst": "Escolha Primeiro A Sua Versão Acima.", "nameFirst": "Digite Primeiro O Seu Nome.",
+  "emailFirst": "Digite Primeiro O Seu E-Mail.",
+  "emailBad": "Esse E-Mail Não Parece Certo. Confira E Tente De Novo.",
+  "socialPick": "Escolha A Plataforma Social Desse Usuário, Ou Apague O Usuário.",
+  "codeFirst": "Digite Primeiro O Seu Código De Testador.", "codeGood": "Código Certo. Seu Download Está Começando.",
+  "macOnly": "Esse Código Cobre A Versão Para Mac, Então O Download Para Mac Está Começando.",
+  "codeBad": "Esse Código Não Parece Certo. Confira E Tente De Novo." },
+ "it": { "soon": "La Versione Windows È In Sviluppo E Uscirà Presto.",
+  "pickFirst": "Prima Scegli La Tua Versione Qui Sopra.", "nameFirst": "Prima Inserisci Il Tuo Nome.",
+  "emailFirst": "Prima Inserisci La Tua Email.",
+  "emailBad": "Quella Email Non Sembra Giusta. Controllala E Riprova.",
+  "socialPick": "Scegli La Piattaforma Social Per Quel Tag, Oppure Cancella Il Tag.",
+  "codeFirst": "Prima Inserisci Il Tuo Codice Tester.", "codeGood": "Codice Giusto. Il Tuo Download Sta Partendo.",
+  "macOnly": "Quel Codice Copre La Versione Mac, Quindi Il Download Per Mac Sta Partendo.",
+  "codeBad": "Quel Codice Non Sembra Giusto. Controllalo E Riprova." }
+};
+const S = STRINGS[document.documentElement.lang] || STRINGS.en;
 const FILES = {
-  mac: "https://github.com/brockbrownorg/daylink/releases/download/v0.9/DayLink-0.9-Mac.zip",
+  mac: "https://github.com/brockbrownorg/daylink/releases/download/v0.9/DayLink-0.9-Mac.pkg",
   win: "https://github.com/brockbrownorg/daylink/releases/download/v0.9/DayLink-0.9-Windows.exe"
 };
 // A random Tester ID ties this person's inbox record to
@@ -57,7 +112,7 @@ let version = null, winTapped = false;
 function soonMessage(){
   const msg = $("msg");
   msg.className = "msg";
-  msg.textContent = "The Windows Version Is In Development And Will Be Released Soon.";
+  msg.textContent = S.soon;
 }
 function pick(v){
   if (v === "win"){
@@ -143,21 +198,21 @@ async function download(){
   if (!version){
     if (winTapped){ attempt("windows_soon"); soonMessage(); return; }
     attempt("no_platform");
-    msg.className = "msg err"; msg.textContent = "Pick Your Version Above First."; return;
+    msg.className = "msg err"; msg.textContent = S.pickFirst; return;
   }
   const tname = $("tname").value.trim();
   const temail = $("temail").value.trim();
-  if (!tname){ attempt("missing_name"); msg.className = "msg err"; msg.textContent = "Type Your Name First."; return; }
-  if (!temail){ attempt("missing_email"); msg.className = "msg err"; msg.textContent = "Type Your Email First."; return; }
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(temail)){ attempt("bad_email"); msg.className = "msg err"; msg.textContent = "That Email Does Not Look Right. Check It And Try Again."; return; }
+  if (!tname){ attempt("missing_name"); msg.className = "msg err"; msg.textContent = S.nameFirst; return; }
+  if (!temail){ attempt("missing_email"); msg.className = "msg err"; msg.textContent = S.emailFirst; return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(temail)){ attempt("bad_email"); msg.className = "msg err"; msg.textContent = S.emailBad; return; }
   const socialCheck = socialValues();
-  if (socialCheck.handle && !socialCheck.platform){ attempt("social_no_platform"); msg.className = "msg err"; msg.textContent = "Pick The Social Platform For That Tag, Or Clear The Tag."; return; }
-  if (!val){ attempt("missing_code"); msg.className = "msg err"; msg.textContent = "Type Your Tester Code First."; return; }
+  if (socialCheck.handle && !socialCheck.platform){ attempt("social_no_platform"); msg.className = "msg err"; msg.textContent = S.socialPick; return; }
+  if (!val){ attempt("missing_code"); msg.className = "msg err"; msg.textContent = S.codeFirst; return; }
   const hash = await sha256(val);
   if (CODE_HASHES.includes(hash)){
     setWinLocked(false);
     msg.className = "msg ok";
-    msg.textContent = "Code Good. Your Download Is Starting.";
+    msg.textContent = S.codeGood;
     attempt("success");
     await collect("full");
     startDownload("full");
@@ -165,14 +220,14 @@ async function download(){
     setWinLocked(true);
     if (version !== "mac") pick("mac");
     msg.className = "msg ok";
-    msg.textContent = "That Code Covers The Mac Version, So The Mac Download Is Starting.";
+    msg.textContent = S.macOnly;
     attempt("success");
     await collect("mac");
     startDownload("mac");
   } else {
     attempt("bad_code");
     msg.className = "msg err";
-    msg.textContent = "That Code Does Not Look Right. Check It And Try Again.";
+    msg.textContent = S.codeBad;
   }
 }
 $("downloadBtn").addEventListener("click", download);
