@@ -258,3 +258,11 @@
 .herohead h1{font-size:36px;line-height:1.28;margin:0 0 18px;color:var(--navy)}
 .herohead .subline{font-size:21px;font-weight:700;color:var(--navy);margin:0;line-height:1.3}
 @media (max-width:900px){.herohead h1{font-size:28px}}
+  .langbar{background:#FBF0DC;border:1px solid var(--line);border-radius:12px;
+           padding:8px 12px;margin-bottom:18px}
+  .langswitch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .langlabel{font-size:.82rem;color:var(--muted);margin-right:2px}
+  .langpill{background:#fff;border:1px solid var(--line);border-radius:999px;
+            padding:5px 12px;font-size:.82rem;color:var(--navy);text-decoration:none}
+  .langpill.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .langnote{color:var(--muted);font-size:.92rem;margin:12px 0 0}
