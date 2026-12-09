@@ -266,3 +266,10 @@
             padding:5px 12px;font-size:.82rem;color:var(--navy);text-decoration:none}
   .langpill.on{background:var(--navy);color:#fff;border-color:var(--navy)}
   .langnote{color:var(--muted);font-size:.92rem;margin:12px 0 0}
+
+/* What You Get list (matches the main site's check list) */
+.checks{list-style:none;display:grid;grid-template-columns:1fr;gap:16px;margin:0;padding:0}
+.checks li{display:flex;gap:14px;align-items:flex-start}
+.checks .ck{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold-tint);display:flex;align-items:center;justify-content:center;margin-top:2px}
+.checks p{margin:0;color:var(--muted)}
+.checks p b{color:var(--navy)}
