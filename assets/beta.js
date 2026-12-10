@@ -123,7 +123,12 @@ function pick(v){
   $("card-win").classList.toggle("sel", v === "win");
 }
 $("card-mac").addEventListener("click", () => pick("mac"));
-$("card-win").addEventListener("click", () => pick("win"));
+$("card-win").addEventListener("click", () => {
+  // Windows is in development again (Dec 10, 2026): the card never
+  // selects, it just says so. Mac is the beta download.
+  const msg = $("msg");
+  msg.className = "msg err"; msg.textContent = S.soon;
+});
 // Mac starts out selected: it is the build beta testers are downloading.
 // Set directly, without firing the platform_select event (that one counts taps).
 version = "mac";
@@ -226,14 +231,11 @@ async function download(){
     collect("mac");
     startDownload("mac");
   } else if (WIN_ONLY_HASHES.includes(hash)){
-    setMacLocked(true);
-    setWinLocked(false);
-    if (version !== "win") pick("win");
-    msg.className = "msg ok";
-    msg.textContent = S.winOnly;
-    attempt("success");
-    collect("win");
-    startDownload("win");
+    // The Windows-only code is still recognized, but Windows is back
+    // in development, so no Windows download starts from this page.
+    attempt("soon");
+    msg.className = "msg err";
+    msg.textContent = S.soon;
   } else {
     attempt("bad_code");
     msg.className = "msg err";
