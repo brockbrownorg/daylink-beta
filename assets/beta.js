@@ -1,15 +1,7 @@
-// Beta page: the page carries only SHA-256 hashes of the
-// tester codes, never the codes themselves. Pick a version,
-// type the code, and the Download button starts the file.
-const CODE_HASHES = [
-  "fc26a87052c1a8fd6065459bfed895439c62159637c17bc9ea6ec6293913d647",
-  "0b17adc3c579d233e588670a83940b653fdfcab7576ae3bd9fe7c28c7964d78a"
-];
-// Mac only codes open the Mac download only.
-const MAC_ONLY_HASHES = [
-  "6979ce2825cb3f440f987bbc487d62087c333abb99b56062c561ca557392d960"
-];
-const WIN_ONLY_HASHES = ["5ca253234b5830128cf0b7f9fba7760d1e176d8f731a2b705ad28e7a9e0efa58"];
+// Beta page: no tester code since Dec 10, 2026 (Brock's call).
+// Pick a version, enter name and email, and the Download
+// button starts the file. Name and email are still collected
+// to the DayOne inbox with each download.
 
 // Page language strings: the beta page speaks the language of
 // its <html lang> attribute. English is the fallback. The tester
@@ -134,10 +126,6 @@ $("card-win").addEventListener("click", () => {
 version = "mac";
 $("card-mac").classList.add("sel");
 
-async function sha256(text){
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
-}
 function setWinLocked(locked){
   const card = $("card-win");
   card.classList.toggle("locked", locked);
@@ -157,7 +145,7 @@ function startDownload(scope){
     gtag("event", "download", {
       tester_id: TID,
       platform: version,
-      access: scope === "mac" ? "code_mac_only" : scope === "win" ? "code_win_only" : "code_full",
+      access: "open_no_code",
       file_name: FILES[version].split("/").pop()
     });
   }
@@ -190,7 +178,7 @@ async function collect(scope){
         social_handle: social.tag,
         tester_id: TID,
         platform: version === "win" ? "Windows" : "Mac",
-        access: scope === "mac" ? "Mac only code" : scope === "win" ? "Windows only code" : "Full code",
+        access: "No code (open download)",
         _subject: "DayLink Beta Download: " + name + (version === "win" ? " (Windows)" : " (Mac)"),
         _template: "table"
       })
@@ -198,7 +186,6 @@ async function collect(scope){
   } catch (e) {}
 }
 async function download(){
-  const val = $("code").value.trim().toLowerCase();
   const msg = $("msg");
   if (!version){
     attempt("no_platform");
@@ -211,39 +198,14 @@ async function download(){
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(temail)){ attempt("bad_email"); msg.className = "msg err"; msg.textContent = S.emailBad; return; }
   const socialCheck = socialValues();
   if (socialCheck.handle && !socialCheck.platform){ attempt("social_no_platform"); msg.className = "msg err"; msg.textContent = S.socialPick; return; }
-  if (!val){ attempt("missing_code"); msg.className = "msg err"; msg.textContent = S.codeFirst; return; }
-  const hash = await sha256(val);
-  if (CODE_HASHES.includes(hash)){
-    setWinLocked(false);
-    setMacLocked(false);
-    msg.className = "msg ok";
-    msg.textContent = S.codeGood;
-    attempt("success");
-    collect("full");
-    startDownload("full");
-  } else if (MAC_ONLY_HASHES.includes(hash)){
-    setWinLocked(true);
-    setMacLocked(false);
-    if (version !== "mac") pick("mac");
-    msg.className = "msg ok";
-    msg.textContent = S.macOnly;
-    attempt("success");
-    collect("mac");
-    startDownload("mac");
-  } else if (WIN_ONLY_HASHES.includes(hash)){
-    // The Windows-only code is still recognized, but Windows is back
-    // in development, so no Windows download starts from this page.
-    attempt("soon");
-    msg.className = "msg err";
-    msg.textContent = S.soon;
-  } else {
-    attempt("bad_code");
-    msg.className = "msg err";
-    msg.textContent = S.codeBad;
-  }
+  // No code gate: a valid name and email is all it takes.
+  msg.className = "msg ok";
+  msg.textContent = S.codeGood;
+  attempt("success");
+  collect("full");
+  startDownload("full");
 }
 $("downloadBtn").addEventListener("click", download);
-$("code").addEventListener("keydown", e => { if (e.key === "Enter") download(); });
 // Prefill a returning tester's details.
 try {
   const saved = JSON.parse(localStorage.getItem("daylink-beta-tester") || "null");
