@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DayLink</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://getdaylink.com/">
+<meta http-equiv="refresh" content="0; url=https://getdaylink.com/">
+<script>
+(function () {
+  var seg = window.location.pathname.split("/").filter(Boolean);
+  var langs = ["es", "fr", "de", "pt", "it"];
+  var target = "https://getdaylink.com/";
+  if (seg.length && langs.indexOf(seg[0]) > -1) { target = "https://getdaylink.com/" + seg[0] + "/"; }
+  window.location.replace(target);
+})();
+</script>
+</head>
+<body>
+<p>DayLink lives at <a href="https://getdaylink.com/">getdaylink.com</a>.</p>
+</body>
+</html>
